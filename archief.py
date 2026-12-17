@@ -145,3 +145,20 @@ def zoeken(tekst: str, limiet: int = 100) -> list:
         .execute()
     )
     return res.data or []
+
+
+def recente(vergader_type: str, n: int = 3, exclusief_id: Optional[str] = None) -> list:
+    """De laatste n briefings (met tekst) van hetzelfde overleg, nieuwste eerst."""
+    client = _get_client()
+    if client is None:
+        return []
+    q = (
+        client.table(TABEL)
+        .select("id, created_at, vergader_type, vergaderdatum, titel, briefing")
+        .eq("vergader_type", vergader_type)
+        .order("created_at", desc=True)
+        .limit(n + 1)
+    )
+    res = q.execute()
+    rows = [r for r in (res.data or []) if r.get("id") != exclusief_id]
+    return rows[:n]

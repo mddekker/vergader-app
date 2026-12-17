@@ -6,7 +6,7 @@ Instellingen van de vergader-app.
 - VERGADER_TYPES: per overleg de rol van Martin, de context voor de analyse en waar hij op let.
 """
 
-APP_VERSIE = "2.1"
+APP_VERSIE = "3.0"
 
 MODEL = "claude-opus-4-7"
 MAX_OUTPUT_TOKENS = 16000
@@ -15,6 +15,9 @@ MAX_OUTPUT_TOKENS = 16000
 # de analyse langer duurt; boven MAX_TEKENS wordt de analyse geblokkeerd.
 WAARSCHUW_TEKENS = 500_000
 MAX_TEKENS = 900_000
+
+# Maximum aantal scans/afbeeldingen dat als beeld naar Claude gaat.
+MAX_AFBEELDINGEN = 40
 
 
 VERGADER_TYPES = {
